@@ -5,6 +5,7 @@
         <el-radio-group v-model="form.type">
           <el-radio-button :label="0">目录</el-radio-button>
           <el-radio-button :label="1">菜单</el-radio-button>
+          <el-radio-button :label="2">按钮</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="父级菜单" prop="pid">
@@ -23,47 +24,44 @@
       <el-form-item label="菜单名称" prop="title">
         <el-input v-model="form.title" placeholder="请输入菜单名称" clearable />
       </el-form-item>
+      <el-form-item label="权限标识" prop="key">
+        <el-input v-model="form.key" placeholder="后台权限标识" clearable />
+        <div class="text-neutral text-xs">请输入后台权限标识</div>
+      </el-form-item>
       <el-form-item label="菜单图标" prop="icon">
         <select-icon v-model="form.icon" style="width: 100%" />
       </el-form-item>
-      <el-form-item label="路由路径" prop="path">
-        <el-input v-model="form.path" placeholder="请输入路由路径" clearable />
+      <el-form-item label="路由路径" prop="path" v-if="form.type < 2">
+        <el-input v-model="form.href" placeholder="请输入路由路径" clearable />
         <div class="text-neutral text-xs">如为外链访问则以`http(s)://`开头</div>
       </el-form-item>
-      <el-form-item label="组件路径" prop="component" v-if="form.type">
+      <el-form-item label="组件路径" prop="component" v-if="form.type === 1">
         <el-input v-model="form.component" placeholder="请输入组件路径" clearable />
         <div class="text-neutral text-xs">如：`system/menu/index`，默认在`views`目录下</div>
       </el-form-item>
-      <el-form-item label="按钮权限" prop="permission" v-if="form.type">
-        <el-input v-model="form.permission" placeholder="请输入组件路径" clearable />
-        <div class="text-neutral text-xs">如有多个权限，请以`,`分割</div>
-      </el-form-item>
-      <el-form-item label="内链地址" prop="iframeLink" v-if="form.type">
-        <el-input v-model="form.iframeLink" placeholder="请输入内链地址" clearable />
-      </el-form-item>
-      <el-form-item label="是否显示">
+      <el-form-item label="是否显示" v-if="form.type < 2">
         <el-radio-group v-model="form.isHide" class="w-full">
           <el-radio :label="0">启用</el-radio>
           <el-radio :label="1">隐藏</el-radio>
         </el-radio-group>
         <div class="text-neutral text-xs">选择隐藏则侧边栏不会显示，但仍可以访问</div>
       </el-form-item>
-      <el-form-item label="是否缓存">
+      <el-form-item label="是否缓存" v-if="form.type < 2">
         <el-radio-group v-model="form.isKeep" class="w-full">
           <el-radio :label="1">启用</el-radio>
           <el-radio :label="0">关闭</el-radio>
         </el-radio-group>
         <div class="text-neutral text-xs">选择启用则会被`keep-alive`缓存</div>
       </el-form-item>
-      <el-form-item label="是否固定">
+      <el-form-item label="是否固定" v-if="form.type < 2">
         <el-radio-group v-model="form.affix" class="w-full">
           <el-radio :label="1">启用</el-radio>
           <el-radio :label="0">关闭</el-radio>
         </el-radio-group>
         <div class="text-neutral text-xs">选择启用则多页签会一直保留</div>
       </el-form-item>
-      <el-form-item label="排序">
-        <el-input-number v-model="form.sort" placeholder="请输入排序序号" />
+      <el-form-item label="排序" v-if="form.type < 2">
+        <el-input-number v-model="form.weight" placeholder="请输入排序序号" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -93,14 +91,13 @@ const form = reactive({
   pid: 0,
   title: '',
   icon: '',
-  path: '',
   component: '',
-  iframeLink: '',
-  permission: '',
+  href: '',
+  key: '',
   affix: 0,
   isHide: 0,
   isKeep: 0,
-  sort: 0,
+  weight: 0,
   type: 0
 });
 
@@ -116,6 +113,7 @@ const init = async (data?: IMenuItem) => {
     await nextTick();
     Object.assign(form, data);
   }
+  console.log(form);
 };
 
 const onReset = () => {

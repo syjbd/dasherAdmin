@@ -7,9 +7,18 @@
     </el-form>
     <el-table :data="tableData" border>
       <el-table-column label="ID" type="index" align="center" />
-      <el-table-column label="名称" prop="name" align="center" />
-      <el-table-column label="标识" prop="role_name" align="center" />
-      <el-table-column label="创建时间" prop="creat_at" align="center" />
+      <el-table-column label="名称" prop="title" align="center" />
+      <el-table-column label="标识" prop="name" align="center" />
+      <el-table-column label="创建时间" prop="create_time" align="center">
+        <template #default="scope">
+          {{ dayjs(scope.row.create_time * 1000).format('YYYY-MM-DD HH:mm:ss') }}
+        </template>
+      </el-table-column>
+      <el-table-column label="更新时间" prop="update_time" align="center">
+        <template #default="scope">
+          {{ dayjs(scope.row.update_time * 1000).format('YYYY-MM-DD HH:mm:ss') }}
+        </template>
+      </el-table-column>
       <el-table-column label="操作" width="260" align="center">
         <template #default="scope">
           <el-button type="primary" link @click="onAddOrUpdate(scope.row)">编辑</el-button>
@@ -29,7 +38,7 @@ import { roleList } from '@/api/role';
 import { getMenuList } from '@/api/auth';
 import { useTable } from '@/hooks/useTable';
 import { AddOrUpdate, Permisson } from './components';
-
+import dayjs from 'dayjs';
 const addOrUpdateRef = ref();
 const permissonRef = ref();
 const allMenuList = ref([]);

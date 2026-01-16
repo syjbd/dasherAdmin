@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import router from '@/router';
 import { getUserInfo, login } from '@/api/auth';
+import { adminLogin } from '@/api/account';
 import { storage } from '@/utils/storage';
 import { useNavTabStore } from './navTab';
 
@@ -47,7 +48,7 @@ export const useUserStore = defineStore({
       this.permissions = permissions;
     },
     async login(params: any) {
-      const { data } = await login(params);
+      const { data } = await adminLogin(params);
       this.setToken(data.token);
       router.push((router.currentRoute.value.query?.redirect || '/') as string);
       await this.setUserInfo();

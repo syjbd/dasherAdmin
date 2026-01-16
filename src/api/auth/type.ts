@@ -3,7 +3,10 @@ export interface IMenuItem {
   pid: number;
   title: string;
   icon: string;
-  path: string;
+  href: string;
+  key: string;
   hidden: number;
-  sort: number;
+  weight: number;
+  type: number;
+  component: string;
 }
